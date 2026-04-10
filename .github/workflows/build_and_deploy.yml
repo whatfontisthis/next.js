@@ -162,7 +162,8 @@ jobs:
                 vendor: apple
                 sys: darwin
               windows:
-                host: "['self-hosted', 'windows', 'x64']"
+                host: "['self-hosted', 'linux', 'x64', 'metal']"
+                docker: next-swc-builder-win:latest
                 vendor: pc
                 sys: windows
                 abi: msvc
@@ -262,7 +263,11 @@ jobs:
       # Only load the Docker image if we need to compile (native cache miss)
       - name: Build/restore Docker image
         if: ${{ matrix.docker && steps.native-cache.outputs.HIT != 'yes' }}
-        run: node scripts/docker-image-cache.js
+        uses: ./.github/actions/docker-buildx
+        with:
+          target: ${{ matrix.sys == 'windows' && 'windows' || 'linux' }}
+          image-tag: ${{ matrix.docker }}
+          cache-ref: ${{ matrix.sys == 'windows' && 'next-swc-builder-win' || 'next-swc-builder' }}
 
       - name: Build in docker
         if: ${{ matrix.docker && steps.native-cache.outputs.HIT != 'yes' }}
