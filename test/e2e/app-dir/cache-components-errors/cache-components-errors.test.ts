@@ -2205,6 +2205,7 @@ describe('Cache Components Errors', () => {
                   |                  ^",
                "stack": [
                  "CookiesReadingComponent app/use-cache-cookies/page.tsx (22:18)",
+                 "Page app/use-cache-cookies/page.tsx (10:7)",
                ],
              }
             `)
@@ -2311,6 +2312,7 @@ describe('Cache Components Errors', () => {
                   |                          ^",
                "stack": [
                  "DraftModeEnablingComponent app/use-cache-draft-mode/page.tsx (20:26)",
+                 "Page app/use-cache-draft-mode/page.tsx (9:7)",
                ],
              }
             `)
@@ -2416,6 +2418,7 @@ describe('Cache Components Errors', () => {
                   |                  ^",
                "stack": [
                  "HeadersReadingComponent app/use-cache-headers/page.tsx (21:18)",
+                 "Page app/use-cache-headers/page.tsx (10:7)",
                ],
              }
             `)
@@ -2520,6 +2523,7 @@ describe('Cache Components Errors', () => {
                   |                     ^",
                "stack": [
                  "ConnectionCallingComponent app/use-cache-connection/page.tsx (21:21)",
+                 "Page app/use-cache-connection/page.tsx (10:7)",
                ],
              }
             `)
@@ -3649,8 +3653,12 @@ describe('Cache Components Errors', () => {
                  "description": "Route /use-cache-cookies-third-party used \`cookies()\` inside "use cache". Accessing Dynamic data sources inside a cache scope is not supported. If you need this data inside a cached function use \`cookies()\` outside of the cached function and pass the required dynamic data in as an argument. See more info here: https://nextjs.org/docs/messages/next-request-in-use-cache",
                  "environmentLabel": null,
                  "label": "Runtime Error",
-                 "source": null,
-                 "stack": [],
+                 "source": "app/use-cache-cookies-third-party/page.tsx (10:7) @ Page
+               > 10 |       <CachedCookiesReader />
+                    |       ^",
+                 "stack": [
+                   "Page app/use-cache-cookies-third-party/page.tsx (10:7)",
+                 ],
                }
               `)
             })
@@ -3730,8 +3738,12 @@ describe('Cache Components Errors', () => {
                  "description": "Route /use-cache-draft-mode-third-party used "draftMode().enable()" inside "use cache". The enabled status of \`draftMode()\` can be read in caches but you must not enable or disable \`draftMode()\` inside a cache. See more info here: https://nextjs.org/docs/messages/next-request-in-use-cache",
                  "environmentLabel": null,
                  "label": "Runtime Error",
-                 "source": null,
-                 "stack": [],
+                 "source": "app/use-cache-draft-mode-third-party/page.tsx (10:7) @ Page
+               > 10 |       <CachedDraftModeEnabler />
+                    |       ^",
+                 "stack": [
+                   "Page app/use-cache-draft-mode-third-party/page.tsx (10:7)",
+                 ],
                }
               `)
             })
@@ -3810,8 +3822,12 @@ describe('Cache Components Errors', () => {
                  "description": "Route /use-cache-headers-third-party used \`headers()\` inside "use cache". Accessing Dynamic data sources inside a cache scope is not supported. If you need this data inside a cached function use \`headers()\` outside of the cached function and pass the required dynamic data in as an argument. See more info here: https://nextjs.org/docs/messages/next-request-in-use-cache",
                  "environmentLabel": null,
                  "label": "Runtime Error",
-                 "source": null,
-                 "stack": [],
+                 "source": "app/use-cache-headers-third-party/page.tsx (10:7) @ Page
+               > 10 |       <CachedHeadersReader />
+                    |       ^",
+                 "stack": [
+                   "Page app/use-cache-headers-third-party/page.tsx (10:7)",
+                 ],
                }
               `)
             })
@@ -3891,8 +3907,12 @@ describe('Cache Components Errors', () => {
                  "description": "Route /use-cache-connection-third-party used \`connection()\` inside "use cache". The \`connection()\` function is used to indicate the subsequent code must only run when there is an actual request, but caches must be able to be produced before a request, so this function is not allowed in this scope. See more info here: https://nextjs.org/docs/messages/next-request-in-use-cache",
                  "environmentLabel": null,
                  "label": "Runtime Error",
-                 "source": null,
-                 "stack": [],
+                 "source": "app/use-cache-connection-third-party/page.tsx (10:7) @ Page
+               > 10 |       <CachedConnectionCaller />
+                    |       ^",
+                 "stack": [
+                   "Page app/use-cache-connection-third-party/page.tsx (10:7)",
+                 ],
                }
               `)
             })
